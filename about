@@ -1,0 +1,28 @@
+# Cara Menjalankan 
+python -m streamlit run app.py
+
+# Sidebar
+st.sidebar.header("Tentang Aplikasi")
+st.sidebar.markdown("""
+Aplikasi ini menggunakan **model Regresi Linear Berganda** untuk memprediksi **Nilai Akhir** mahasiswa berdasarkan nilai Tugas, Kuis, UTS, dan UAS.
+
+**Rumus prediksi yang digunakan:**
+Nilai Akhir ≈ **-4.43** + **0.232** × Tugas + **0.157** × Kuis + **0.368** × UTS + **0.311** × UAS
+
+- Koefisien di atas diperoleh dari pelatihan menggunakan **seluruh 50 data sampel**.
+- **Pengaruh terbesar**: UTS (koefisien 0.368), diikuti UAS (0.311).
+- Korelasi dengan Nilai Akhir:  
+  - UTS: 0.461 (tertinggi)  
+  - UAS: 0.427  
+  - Tugas: 0.357  
+  - Kuis: 0.260  
+
+**Catatan penting:**  
+Ini hanyalah **prediksi estimasi statistik** berdasarkan pola data historis, **bukan nilai resmi** dari sistem akademik kampus. Gunakan sebagai referensi saja.
+
+**Dibuat dengan:** Python • Scikit-learn • Streamlit  
+**Skripsi:** Bima Putra Purnomo - 231080200008 - 2026
+""")
+
+# Tambahkan warning kecil di bawahnya (opsional)
+st.sidebar.warning("Prediksi memiliki rata-rata error ±3–4 poin (MSE ≈12–15).")
